@@ -1,0 +1,5 @@
+/* App styles moved to component-specific CSS files */
+.app {
+  width: 100%;
+  min-height: 100vh;
+}

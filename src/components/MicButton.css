@@ -1,0 +1,63 @@
+.mic-button-container {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.mic-button {
+  background: rgba(0, 242, 255, 0.05);
+  border: 1px solid rgba(0, 242, 255, 0.3);
+  color: var(--accent-primary);
+  padding: 12px 32px;
+  border-radius: 30px;
+  font-family: var(--font-tech);
+  font-size: 14px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0, 242, 255, 0.1);
+}
+
+.mic-button:hover {
+  background: rgba(0, 242, 255, 0.1);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.mic-button.active {
+  background: rgba(255, 50, 50, 0.1);
+  border-color: rgba(255, 50, 50, 0.5);
+  color: #ff3232;
+  box-shadow: 0 0 30px rgba(255, 50, 50, 0.2);
+}
+
+.mic-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  border: 2px solid var(--accent-primary);
+  opacity: 0;
+  pointer-events: none;
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { transform: translate(-50%, -50%) scale(1.3); opacity: 0; }
+}

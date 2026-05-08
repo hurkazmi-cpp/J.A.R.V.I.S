@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg-dark: #05070a;
+  --accent-primary: #00f2ff;
+  --accent-secondary: #7000ff;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0b0;
+  
+  --font-main: 'Inter', sans-serif;
+  --font-tech: 'Orbitron', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.app-root {
+  width: 100%;
+  height: 100vh;
+  background-image: url('./assets/exact_bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  image-rendering: -webkit-optimize-contrast;
+  position: relative;
+}
+
+.content-area {
+  padding-top: 70px;
+  width: 100%;
+  height: 100%;
+}
+
+h1, h2, h3, .tech-font {
+  font-family: var(--font-tech);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.wake-prompt {
+  position: absolute;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--accent-primary);
+  font-family: var(--font-tech);
+  letter-spacing: 2px;
+  font-size: 14px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+  pointer-events: none;
+  animation: pulse-prompt 2s infinite;
+  
+  /* Pill Shape Background */
+  background: rgba(4, 8, 18, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  padding: 8px 24px;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes pulse-prompt {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ── Sci-Fi Overlay ── */
+.scifi-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 900; /* Higher than WeatherPanel (850) */
+}
+
+.scifi-core-link {
+  position: absolute;
+  top: calc(50% - 175px);
+  left: 28px;
+  background: rgba(4, 8, 18, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  border-left: 2px solid var(--accent-primary);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 2px;
+}
+
+.link-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-tech);
+  font-size: 9px;
+  color: var(--accent-primary);
+  letter-spacing: 1px;
+}
+
+.link-dot {
+  width: 5px;
+  height: 5px;
+  background: #00ff88;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #00ff88;
+  animation: pulse 1.5s infinite;
+}
+
+.link-data {
+  font-family: var(--font-tech);
+  font-size: 7px;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 1.5px;
+}
+
+@keyframes barPulse {
+  0% { transform: scaleY(0.5); opacity: 0.3; }
+  100% { transform: scaleY(1); opacity: 0.6; }
+}
+
+.scifi-bottom-left {
+  position: absolute;
+  bottom: 35px;
+  left: 35px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  /* Glassmorphic Background */
+  background: rgba(4, 8, 18, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  padding: 10px 20px;
+  border-radius: 4px;
+  border-left: 3px solid var(--accent-primary);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+}
+
+.scifi-circle {
+  width: 30px;
+  height: 30px;
+  border: 1px dashed rgba(0, 242, 255, 0.2);
+  border-radius: 50%;
+  animation: spin 30s linear infinite;
+  position: relative;
+}
+
+.scifi-circle::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(0, 242, 255, 0.3);
+  border-radius: 50%;
+}
+
+.scifi-text {
+  font-family: var(--font-tech);
+  font-size: 14px; /* Requested 14-15px */
+  font-weight: 500;
+  color: rgba(0, 242, 255, 0.7);
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
+  text-transform: uppercase;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}

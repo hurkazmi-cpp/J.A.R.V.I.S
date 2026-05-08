@@ -1,0 +1,15 @@
+.plasma-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vw;
+  height: 100vh;
+  z-index: 10;
+  pointer-events: none; /* Let clicks pass through if needed, though we want OrbitControls */
+}
+
+canvas {
+  display: block;
+  pointer-events: auto;
+}

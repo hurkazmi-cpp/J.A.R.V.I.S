@@ -1,0 +1,231 @@
+.security-tab-container {
+  padding: 40px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  animation: fadeIn 0.5s ease;
+  position: relative;
+}
+
+.security-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  flex: 1;
+}
+
+.security-card {
+  background: rgba(4, 8, 18, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  padding: 20px;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+.breach-active .security-card {
+  border-color: rgba(255, 51, 51, 0.3);
+  background: rgba(20, 5, 5, 0.6);
+}
+
+/* 1. Firewall Status */
+.status-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.shield-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-family: var(--font-tech);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.shield-badge.active {
+  background: rgba(0, 255, 136, 0.1);
+  color: #00ff88;
+  border: 1px solid #00ff88;
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+  animation: pulse-green 2s infinite;
+}
+
+.shield-badge.alert {
+  background: rgba(255, 51, 51, 0.1);
+  color: #ff3333;
+  border: 1px solid #ff3333;
+  box-shadow: 0 0 15px rgba(255, 51, 51, 0.2);
+  animation: pulse-red 1s infinite;
+}
+
+.breach-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 8px 16px;
+  font-family: var(--font-tech);
+  font-size: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.breach-btn:hover {
+  background: rgba(255, 51, 51, 0.2);
+  border-color: #ff3333;
+}
+
+/* 2. Network Traffic */
+.traffic-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.graph-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 80px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.graph-bar {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+}
+
+.graph-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-tech);
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* 3. Threat Log */
+.terminal-log {
+  height: 120px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  overflow-y: auto;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9px;
+}
+
+.log-line {
+  margin-bottom: 5px;
+  color: rgba(0, 229, 255, 0.7);
+}
+
+.log-line.warning {
+  color: #ff3333;
+  font-weight: bold;
+}
+
+.log-timestamp {
+  margin-right: 10px;
+  opacity: 0.4;
+}
+
+/* 4. Identity Scan */
+.scan-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.fingerprint-box {
+  width: 100px;
+  height: 100px;
+  border: 1px solid rgba(0, 229, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.fingerprint-box svg {
+  color: rgba(0, 229, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.fingerprint-box.scanning svg {
+  color: var(--accent-primary);
+}
+
+.fingerprint-box.verified svg {
+  color: #00ff88;
+  filter: drop-shadow(0 0 10px #00ff88);
+}
+
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent-primary);
+  box-shadow: 0 0 15px var(--accent-primary);
+  animation: scan-move 2s linear infinite;
+}
+
+.scan-overlay {
+  position: absolute;
+  bottom: 10px;
+  font-family: var(--font-tech);
+  font-size: 10px;
+  color: #00ff88;
+  letter-spacing: 2px;
+}
+
+.scan-btn {
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid var(--accent-primary);
+  color: #fff;
+  padding: 10px 20px;
+  font-family: var(--font-tech);
+  font-size: 10px;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.scan-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Breach Overlay */
+.breach-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ff3333;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+@keyframes scan-move {
+  0%, 100% { top: 0; }
+  50% { top: 100%; }
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 5px rgba(0, 255, 136, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.5); }
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 5px rgba(255, 51, 51, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(255, 51, 51, 0.6); }
+}

@@ -1,0 +1,224 @@
+.system-tab-container {
+  padding: 40px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  animation: fadeIn 0.5s ease;
+}
+
+.system-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  flex: 1;
+}
+
+.system-card {
+  background: rgba(4, 8, 18, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  padding: 20px;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-tech);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--accent-primary);
+  margin-bottom: 20px;
+  opacity: 0.8;
+}
+
+/* 1. CPU */
+.cpu-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.cpu-bg-ring {
+  fill: none;
+  stroke: rgba(0, 229, 255, 0.05);
+  stroke-width: 4;
+}
+
+.cpu-progress-ring {
+  fill: none;
+  stroke: var(--accent-primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease;
+  filter: drop-shadow(0 0 5px var(--accent-primary));
+}
+
+.cpu-text {
+  fill: #fff;
+  font-family: var(--font-tech);
+  font-size: 16px;
+  text-anchor: middle;
+}
+
+.cpu-label {
+  font-family: var(--font-tech);
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* 2. RAM */
+.ram-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ram-bar-container {
+  display: flex;
+  gap: 4px;
+  height: 25px;
+}
+
+.ram-segment {
+  flex: 1;
+  background: rgba(0, 229, 255, 0.05);
+  border: 1px solid rgba(0, 229, 255, 0.1);
+}
+
+.ram-segment.active {
+  background: var(--accent-primary);
+  box-shadow: 0 0 10px var(--accent-primary);
+  border-color: transparent;
+}
+
+.ram-stats {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-tech);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* 3. ENV */
+.env-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.env-time {
+  font-family: var(--font-tech);
+  font-size: 32px;
+  color: #fff;
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+}
+
+.env-weather {
+  border-top: 1px solid rgba(0, 229, 255, 0.1);
+  padding-top: 15px;
+}
+
+.weather-city {
+  font-family: var(--font-tech);
+  font-size: 12px;
+  color: var(--accent-primary);
+  margin-bottom: 5px;
+}
+
+.weather-stats {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-tech);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.sync-pulse {
+  animation: pulse 2s infinite;
+  color: #00ff88;
+}
+
+/* 4. WORKSPACES */
+.workspace-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.workspace-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+}
+
+.ws-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 12px;
+  box-shadow: 0 0 5px currentColor;
+}
+
+.ws-name {
+  flex: 1;
+  font-family: var(--font-tech);
+  font-size: 11px;
+  color: #fff;
+}
+
+.ws-status {
+  font-family: var(--font-tech);
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Footer Telemetry */
+.system-footer-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-family: var(--font-tech);
+  font-size: 8px;
+  color: var(--accent-primary);
+  opacity: 0.6;
+  border-top: 1px solid rgba(0, 229, 255, 0.1);
+  padding-top: 15px;
+  position: relative;
+}
+
+.telemetry-shimmer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 1px;
+  background: #fff;
+  box-shadow: 0 0 15px #fff;
+  animation: telemetryMove 5s infinite linear;
+}
+
+@keyframes telemetryMove {
+  from { left: -100px; }
+  to { left: 100%; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
